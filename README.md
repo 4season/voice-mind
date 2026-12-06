@@ -1,81 +1,40 @@
 <p align="center">🇰🇷 <a href="./README.ko.md">한국어</a> | 🇺🇸 English</p>
 
-# Voice Mind
+# Voice Mind: reading the mind from the voice
 
-**Self-Screening for Depressive Tendency from Acoustic Speech Features**
+> A mental-health self-check: **answer three questions aloud on your phone, and it shows the probability of depressive tendency from features of your voice**.
 
-Capstone design project · Division of Computer Engineering, Baekseok University
-Junho Heo 허준호 (Software) · 서수연 (Information Security)
+🏆 **Bronze Prize, Smart IT Creative Work Competition** (December 2026) · Capstone design project
+Junho Heo 허준호 (Software) · 서수연 (Information Security), Division of Computer Engineering, Baekseok University
 
-🏆 Bronze Prize, Smart IT Creative Work Competition (December 2026)
+## 1. Introduction
 
-> ⚠️ Results are for reference only and do not replace a medical diagnosis.
+More people are being treated for depression, yet few actually get professional help. We felt there should be a **first step** that helps people notice when they are struggling and reach out.
 
-## Overview
+## 2. Goals
 
-The user answers three questions aloud on a smartphone, and a machine-learning model reports the probability of depressive tendency from acoustic features of the voice. The goal is not diagnosis but a prompt to reflect during difficult times and to seek counseling or care. The basis of each result is shown in graphs, and recordings are encrypted and then deleted automatically.
+- A self-check that opens from one link, with no app, in 2–3 minutes
+- A result that shows **its evidence**, not just a probability
+- Privacy that makes people comfortable sharing their voice
 
-## How it works
+## 3. Implementation
 
-1. **Listen**: Questions are played as speech (TTS).
-2. **Answer aloud**: A waveform shows the recording status.
-3. **See the result**: Depressive tendency is shown as a probability.
-4. **Save**: The report can be saved as an image or PDF.
+1. **Questions and recording**: a Streamlit web app plays each question as speech (TTS) and records the answer with a live waveform.
+2. **Voice features**: the analysis server extracts acoustic features such as pitch, jitter, and timbre with openSMILE.
+3. **Model**: a logistic regression trained on interview audio (DAIC-WOZ), with calibration that turns the score into a probability.
+4. **Explainable report**: graphs show where the result falls among other participants, which voice features raised or lowered the score, and how the score becomes a probability.
+5. **Privacy and deployment**: each recording is encrypted with a new key and deleted after the result; the service runs in Docker.
 
-No app installation is needed: one link opens the service, and a session takes about 2–3 minutes.
+## 4. Results
 
-## System
+- A service that **works end to end on a smartphone**: open, record, analyze, and save the report.
+- An **explainable report** with the score distribution, feature contributions, and calibration curve.
+- **Bronze Prize** at the Smart IT Creative Work Competition.
 
-| Component | Role | Tools |
-|---|---|---|
-| Web app | Questions · recording · report | Streamlit, TTS |
-| Analysis server | Acoustic feature extraction | Python, openSMILE |
-| ML model | Depressive-tendency estimate | Logistic regression (scikit-learn) |
+## 5. Discussion
 
-Deployed on a server in Docker containers and reached externally through Tailscale.
+Choosing a simple model instead of an LLM let us show users exactly which voice features shaped their result. For a sensitive topic like mental health, I learned that **explaining why** and **making it safe to speak** matter as much as the number itself. Next, I would like to extend the model with Korean speech data.
 
-## Model training and analysis
+> Results are for reference only and do not replace a medical diagnosis.
 
-| Item | Setting |
-|---|---|
-| Data | DAIC-WOZ interview audio [1], 140 participants (42 depressed, PHQ-8 ≥ 10) |
-| Acoustic features | openSMILE eGeMAPS v02, 88 features [2], standardized by sex |
-| Classifier | L1 logistic regression (C = 1, balanced class weights), 38 features selected |
-| Calibration | Platt scaling [3] on out-of-fold scores from 10 × 5-fold cross-validation |
-
-## Explainable report
-
-Instead of a single probability, the report shows the evidence and the computation:
-
-- where this result falls within the score distribution of the 140 training participants
-- per-feature contributions that raised or lowered the score
-- the calibration curve mapping model score to probability
-
-Computation:
-
-1. Feature standardization: $z_i = (x_i - \mu_{i,g}) / \sigma_{i,g}$ (g = sex)
-2. Model score: $f = \beta_0 + \sum_i \beta_i z_i$ (weighted sum of 38 features; each term $\beta_i z_i$ is a contribution)
-3. Calibration: $p = 1 / (1 + e^{-(a f + b)})$
-
-## Privacy
-
-- Starts only after consent to recording and analysis
-- Encrypted with a new key for every session (AES-128 + HMAC)
-- Recordings deleted automatically after the result
-- Recordings are not used for AI training
-
-## Limitations
-
-- **Language and sample**: Trained on English interviews from 140 participants; not yet validated on Korean speakers.
-- **Performance**: Cross-validated AUC is about 0.64, with room to improve using Korean and larger datasets.
-- **Speech length**: At least one minute of speech is needed, which limits short answers.
-
-## Repository status
-
-This repository currently contains only the project description.
-
-## References
-
-1. Gratch, J. et al. (2014). The Distress Analysis Interview Corpus of human and computer interviews. *LREC 2014*.
-2. Eyben, F. et al. (2016). The Geneva Minimalistic Acoustic Parameter Set (GeMAPS). *IEEE Trans. Affective Computing*, 7(2).
-3. Platt, J. C. (1999). Probabilistic outputs for support vector machines. *Advances in Large Margin Classifiers*.
+<sub>Tools: Python, Streamlit, openSMILE, scikit-learn, Docker · Data: DAIC-WOZ (Gratch et al., 2014)</sub>
