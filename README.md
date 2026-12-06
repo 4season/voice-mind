@@ -41,4 +41,12 @@ There are limits. The model was trained on English interviews from 140 participa
 
 > Results are for reference only and do not replace a medical diagnosis.
 
-<sub>Tools: Python, Streamlit, openSMILE, scikit-learn, Docker · Data: DAIC-WOZ (Gratch et al., 2014)</sub>
+<sub>Tools: Python, Streamlit, openSMILE, scikit-learn, Docker · Data: DAIC-WOZ [1]</sub>
+
+## References
+
+1. Gratch, J. et al. (2014). The Distress Analysis Interview Corpus of human and computer interviews. *LREC 2014*.
+2. Eyben, F. et al. (2016). The Geneva Minimalistic Acoustic Parameter Set (GeMAPS). *IEEE Trans. Affective Computing*, 7(2).
+3. Platt, J. C. (1999). Probabilistic outputs for support vector machines. *Advances in Large Margin Classifiers*.
+4. Ministry of Health and Welfare & National Center for Mental Health, Korea (2021). 2021 National Mental Health Survey (2021년 정신건강실태조사).
+5. Health Insurance Review & Assessment Service, Korea (2024). Trends in patients treated for depression (F32·F33), 2018–2022.

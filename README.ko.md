@@ -41,4 +41,12 @@ LLM이 아닌 단순한 모델을 골랐기 때문에, 결과가 어떤 목소�
 
 > 결과는 참고용이며 의료적 진단을 대신하지 않습니다.
 
-<sub>도구: Python, Streamlit, openSMILE, scikit-learn, Docker · 데이터: DAIC-WOZ (Gratch et al., 2014)</sub>
+<sub>도구: Python, Streamlit, openSMILE, scikit-learn, Docker · 데이터: DAIC-WOZ [1]</sub>
+
+## 참고문헌
+
+1. Gratch, J. et al. (2014). The Distress Analysis Interview Corpus of human and computer interviews. *LREC 2014*.
+2. Eyben, F. et al. (2016). The Geneva Minimalistic Acoustic Parameter Set (GeMAPS). *IEEE Trans. Affective Computing*, 7(2).
+3. Platt, J. C. (1999). Probabilistic outputs for support vector machines. *Advances in Large Margin Classifiers*.
+4. 보건복지부 · 국립정신건강센터 (2021). 2021년 정신건강실태조사.
+5. 건강보험심사평가원 (2024). 우울증(F32·F33) 진료 인원 추이 2018–2022.
