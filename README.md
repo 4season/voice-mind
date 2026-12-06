@@ -33,7 +33,9 @@ More people are being treated for depression, yet few actually get professional 
 
 ## 5. Discussion
 
-Choosing a simple model instead of an LLM let us show users exactly which voice features shaped their result. For a sensitive topic like mental health, I learned that **explaining why** and **making it safe to speak** matter as much as the number itself. Next, I would like to extend the model with Korean speech data.
+Choosing a simple model instead of an LLM let us show users exactly which voice features shaped their result. For a sensitive topic like mental health, I learned that **explaining why** and **making it safe to speak** matter as much as the number itself.
+
+There are limits. The model was trained on English interviews from 140 participants and has not been validated on Korean speakers, and it needs at least a minute of speech, so short answers are hard to analyze. This taught me that **the language and sample of the training data must match the real users**, and that the service design has to follow the model's requirements. Next, I would like to extend the model with Korean speech data.
 
 > Results are for reference only and do not replace a medical diagnosis.
 
