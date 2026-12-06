@@ -1,6 +1,8 @@
 <p align="center">🇰🇷 <a href="./README.ko.md">한국어</a> | 🇺🇸 English</p>
 
-# Voice Mind: reading the mind from the voice
+# Voice Mind
+
+**Self-Screening for Depressive Tendency from Acoustic Speech Features**
 
 > A mental-health self-check: **answer three questions aloud on your phone, and it shows the probability of depressive tendency from features of your voice**.
 
