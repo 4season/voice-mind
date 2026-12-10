@@ -5,7 +5,7 @@
 
 **Self-Screening for Depressive Tendency from Acoustic Speech Features**
 
-> **Answer three questions aloud on your phone, and it shows the probability of depressive tendency from features of your voice.**
+> A website that **shows the probability of depressive tendency from features of your voice** after you answer three questions aloud.
 
 🏆 **Bronze Prize, Smart IT Creative Work Competition** (December 2026) · Capstone design project
 Junho Heo 허준호 (Software) · 서수연 (Information Security), Division of Computer Engineering, Baekseok University
@@ -20,7 +20,7 @@ Junho Heo 허준호 (Software) · 서수연 (Information Security), Division of 
 
 ## Summary
 
-- **Use**: no app, one link, about 2–3 minutes. Listen → answer aloud → see the result → save
+- **Use**: a website, so nothing to install. Open one link in any browser, on a PC, tablet, or phone; about 2–3 minutes. Listen → answer aloud → see the result → save
 - **Analysis**: acoustic voice features (openSMILE) → logistic regression → probability, with graphs that explain the result
 - **Privacy**: starts only after consent; each recording is encrypted with a new key and deleted after the result
 
